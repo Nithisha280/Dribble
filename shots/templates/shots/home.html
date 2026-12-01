@@ -1,0 +1,91 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble Clone</title>
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2 class="logo">dribbble</h2>
+
+    <nav>
+        <a href="#inspiration">Inspiration</a>
+        <a href="#shots">Find Work</a>
+        <a href="#learn">Learn Design</a>
+        <a href="#pro">Go Pro</a>
+    </nav>
+
+    <div class="account">
+        <a href="/admin/">Sign In</a>
+        <a href="/admin/" class="signup">Sign Up</a>
+    </div>
+</header>
+
+<section class="hero" id="inspiration">
+    <h1>Discover the World's Top Designers</h1>
+    <p>Explore inspiring work from creative professionals.</p>
+
+    <form class="search" action="#shots">
+        <input type="text" name="q"
+               value="{{ query }}"
+               placeholder="Search designs and creators">
+        <button type="submit">Search</button>
+    </form>
+
+    <p>Popular: Web Design | Branding | Illustration | Mobile</p>
+</section>
+
+<section class="gallery-section" id="shots">
+    <h2>Explore Inspiring Designs</h2>
+
+    <div class="gallery">
+        {% for shot in shots %}
+        <div class="shot-card">
+
+            <div class="image-container">
+                <img src="{{ shot.image.url }}" alt="{{ shot.title }}">
+            </div>
+
+            <div class="shot-info">
+                <div>
+                    <h3>{{ shot.title }}</h3>
+                    <p>{{ shot.designer_name }}</p>
+                </div>
+
+                <span class="likes">♥ {{ shot.likes }}</span>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="empty">
+            <h3>No Designs Available</h3>
+            <p>Add designs through Django Admin.</p>
+            <a href="/admin/" class="signup">Add Designs</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="join" id="learn">
+    <h2>Find Your Next Design Inspiration</h2>
+    <p>Discover creative work and connect with designers.</p>
+    <a href="/admin/" class="join-btn" id="pro">Join Dribbble</a>
+</section>
+
+<footer>
+    <p>Created By: NITHISHA S</p>
+    <p>Register Number: 26016596</p>
+    <p>Dribbble Clone Website | Django, HTML and CSS</p>
+</footer>
+
+</body>
+</html>
